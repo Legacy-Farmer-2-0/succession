@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./tracking.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/software-legacy-farmer-design-system-v2-b0e1703c-9f94-4b37-a392-3e409d3a3459/fonts/fonts.css">
+<link rel="stylesheet" href="_ds/software-legacy-farmer-design-system-v2-b0e1703c-9f94-4b37-a392-3e409d3a3459/_ds_bundle.css">
+<link rel="stylesheet" href="_ds/software-legacy-farmer-design-system-v2-b0e1703c-9f94-4b37-a392-3e409d3a3459/styles.css">
+<script src="./image-slot.js"></script>
+<style>
+  body { margin: 0; background: #0C0F0E; }
+  a { color: #9BD630; text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: #B5E85F; }
+  /* HubSpot form styling — dark theme to match the page.
+     NOTE: this portal's embed (js.hsforms.net/forms/embed/v2.js) renders
+     the form inside a sandboxed <iframe> (.hs-form-frame), so these rules
+     only reach it if HubSpot falls back to a raw, non-iframe embed. For
+     the iframe case, set the dark styling inside HubSpot itself:
+     Marketing > Forms > (this form) > Style & preview. */
+  .hs-form-frame,
+  .hbspt-form { font-family: Inter, 'Helvetica Neue', Arial, sans-serif; }
+  .hbspt-form label { font-weight: 600; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #929B93; }
+  .hbspt-form input,
+  .hbspt-form select,
+  .hbspt-form textarea { height: 58px; border-radius: 12px; border: 1px solid #2B322D; background: #0C0F0E; padding: 0 16px; font-size: 17px; font-family: Inter, sans-serif; color: #F3F6F1; box-sizing: border-box; width: 100%; }
+  .hbspt-form input:focus,
+  .hbspt-form select:focus,
+  .hbspt-form textarea:focus { border-color: #9BD630; outline: none; }
+  .hbspt-form .hs-form-field { margin-bottom: 14px; }
+  .hbspt-form .hs-button { margin-top: 2px; height: 64px; border: none; border-radius: 12px; background: #9BD630; color: #15300A; font-family: Inter, sans-serif; font-weight: 800; font-size: 18px; text-transform: uppercase; letter-spacing: 0.01em; cursor: pointer; width: 100%; }
+  .hbspt-form .hs-button:hover { background: #B5E85F; }
+  .hbspt-form .hs-error-msgs { color: #E2734F; font-size: 13px; list-style: none; padding: 0; margin: 4px 0 0; }
+  .hbspt-form .legal-consent-container,
+  .hbspt-form .hs-richtext { font-size: 13px; line-height: 1.5; color: #6F786F; }
+  .hbspt-form ::placeholder { color: #6F786F; }
+  #hubspot-form-target .hs-form-frame { min-height: 320px; }
+  /* A/B variant B: sticky mobile CTA (button is below the fold on phones) */
+  .lf-sticky-cta { display: none; }
+  @media (max-width: 767px) {
+    .lf-sticky-cta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 800; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(12,15,14,0.94); border-top: 1px solid #2B322D; backdrop-filter: blur(6px); }
+    .lf-sticky-cta button { animation: lfPulse 2.4s ease-in-out infinite; }
+    .lf-page { padding-bottom: 96px; }
+  }
+  @keyframes lfPulse { 0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(155,214,48,0.45); } 50% { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(155,214,48,0); } }
+</style>
+</helmet>
+
+<div class="lf-page" style="min-height:100%;background:#0C0F0E;background-image:radial-gradient(60% 42% at 88% 2%, rgba(155,214,48,0.13), transparent 68%), radial-gradient(64% 44% at 6% 96%, rgba(155,214,48,0.10), transparent 70%);background-repeat:no-repeat;font-family:Inter, 'Helvetica Neue', Arial, sans-serif;color:#D0D7D1;font-feature-settings:'tnum'">
+
+  <div style="display:flex;justify-content:center;padding:16px 24px;border-bottom:1px solid #1F2521">
+    <sc-if value="{{ hasLogo }}" hint-placeholder-val="{{ false }}">
+      {{ headerLogoImg }}
+    </sc-if>
+    <sc-if value="{{ noLogo }}" hint-placeholder-val="{{ true }}">
+      <img src="assets/legacy-farmer-logo.png" alt="Legacy Farmer" style="height:72px;width:auto;display:block;object-fit:contain">
+    </sc-if>
+  </div>
+
+
+
+  <section style="padding:20px 22px 40px">
+    <div style="max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:16px">
+      <div style="font-weight:700;font-size:12px;letter-spacing:0.30em;text-transform:uppercase;color:#9BD630;text-align:center">Free Training</div>
+      <h1 style="margin:0;display:flex;flex-direction:column;gap:10px;text-align:center;text-wrap:pretty;letter-spacing:-0.015em">
+        <span style="font-weight:800;font-size:clamp(32px, 7.8vw, 46px);line-height:1.05;color:#F3F6F1">The Right Way To Split The Farm <br>Between Your Kids</span>
+        <span style="font-weight:700;font-size:clamp(17px, 4.2vw, 22px);line-height:1.25;color:#9BD630">Without Losing The Family Or The Operation</span>
+      </h1>
+      <p style="margin:0;font-weight:600;font-size:clamp(11px, 2.9vw, 13px);letter-spacing:0.16em;text-transform:uppercase;line-height:1.6;color:#929B93;text-align:center;text-wrap:pretty">PROTECTING YOUR FAMILY'S LEGACY — FOR THE NEXT GENERATION, AND THE ONE AFTER THAT!</p>
+      <div style="display:flex;justify-content:center">
+        <div style="display:inline-flex;align-items:center;gap:10px;border:1px solid #2B322D;border-radius:999px;padding:7px 16px;background:#131815">
+          <span style="width:7px;height:7px;border-radius:50%;background:#9BD630;flex:none"></span>
+          <span style="font-weight:700;font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;color:#B2BBB3">Trusted By 500+ Family Farm Operations</span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;margin-top:8px">
+        <div style="flex:1 1 420px;min-width:300px;display:flex;flex-direction:column;gap:16px">
+          <div style="border:1px solid #2B322D;border-radius:14px;overflow:hidden;background:#131815;aspect-ratio:4 / 3;position:relative">
+            <img src="assets/optin-hero-photo.webp" alt="Two generations on the family farm at sunset" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%">
+          </div>
+          <button type="button" onClick="{{ openModal }}" style="height:66px;border:none;border-radius:12px;background:#9BD630;color:#15300A;font-family:Inter, sans-serif;font-weight:800;font-size:clamp(16px, 4.2vw, 19px);letter-spacing:0.01em;text-transform:uppercase;cursor:pointer;width:100%" style-hover="background:#B5E85F" style-active="background:#86BF22">WATCH THE FREE TRAINING</button>
+        </div>
+        <div style="flex:1 1 320px;min-width:290px;display:flex;flex-direction:column;gap:12px">
+          <div style="font-weight:800;font-size:clamp(19px, 4.6vw, 22px);line-height:1.2;letter-spacing:-0.01em;color:#F3F6F1">Here's What You'll Learn</div>
+        <div style="background:#131815;border:1px solid #2B322D;border-left:3px solid #9BD630;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px">
+          <div style="font-weight:600;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:#929B93">01</div>
+          <div style="font-weight:800;font-size:clamp(16px, 4vw, 18px);line-height:1.3;letter-spacing:-0.01em;color:#F3F6F1;text-wrap:pretty">Why Splitting The Farm Equally Isn't The Same As Splitting It Fairly:</div>
+          <div style="font-weight:400;font-size:15px;line-height:1.5;color:#B2BBB3;text-wrap:pretty">Learn why treating "equal" and "fair" as the same thing is the assumption that starts most family conflicts — and what to do instead.</div>
+        </div>
+        <div style="background:#131815;border:1px solid #2B322D;border-left:3px solid #9BD630;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px">
+          <div style="font-weight:600;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:#929B93">02</div>
+          <div style="font-weight:800;font-size:clamp(16px, 4vw, 18px);line-height:1.3;letter-spacing:-0.01em;color:#F3F6F1;text-wrap:pretty">Why Sibling Buyouts Often Become A Recipe For Disaster:</div>
+          <div style="font-weight:400;font-size:15px;line-height:1.5;color:#B2BBB3;text-wrap:pretty">Understand the financial and operational challenges of expecting one child to buy out the others—and what to consider instead.</div>
+        </div>
+        <div style="background:#131815;border:1px solid #2B322D;border-left:3px solid #9BD630;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px">
+          <div style="font-weight:600;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:#929B93">03</div>
+          <div style="font-weight:800;font-size:clamp(16px, 4vw, 18px);line-height:1.3;letter-spacing:-0.01em;color:#F3F6F1;text-wrap:pretty">How To Protect Your Farm For Future Generations:</div>
+          <div style="font-weight:400;font-size:15px;line-height:1.5;color:#B2BBB3;text-wrap:pretty">Learn the financial framework farm families are using to divide ownership, land, and income fairly, so the operation survives the transition and the family does too.</div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <footer style="border-top:1px solid #1F2521;padding:30px 22px 38px">
+    <div style="max-width:660px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">
+      <sc-if value="{{ hasLogo }}" hint-placeholder-val="{{ false }}">
+        {{ footerLogoImg }}
+      </sc-if>
+      <sc-if value="{{ noLogo }}" hint-placeholder-val="{{ true }}">
+        <img src="assets/legacy-farmer-logo.png" alt="Legacy Farmer" style="height:104px;width:auto;display:block;object-fit:contain">
+      </sc-if>
+      <div style="font-weight:600;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:#929B93;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px">
+        <span>Legacy Farmer, Inc. — All Rights Reserved</span>
+        <span>Terms Of Service</span>
+        <span>Privacy Policy</span>
+      </div>
+      <div style="max-width:540px;font-size:13px;line-height:1.55;color:#6F786F;text-wrap:pretty">This site is not a part of the Facebook™ website or Facebook™ Inc. Additionally, this site is NOT endorsed by Facebook™ in any way. FACEBOOK™ is a trademark of FACEBOOK™, Inc. Educational content only. Not legal, tax, or financial advice.</div>
+    </div>
+  </footer>
+
+  <div class="lf-sticky-cta">
+    <button type="button" onClick="{{ openModal }}" style="height:58px;border:none;border-radius:12px;background:#9BD630;color:#15300A;font-family:Inter, sans-serif;font-weight:800;font-size:17px;letter-spacing:0.01em;text-transform:uppercase;cursor:pointer;width:100%" style-active="background:#86BF22">WATCH THE FREE TRAINING</button>
+  </div>
+
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:900;background:rgba(6,9,8,0.78);display:flex;align-items:center;justify-content:center;padding:16px">
+      <div style="width:100%;max-width:520px;background:#131815;border:1px solid #2B322D;border-radius:16px;padding:22px 20px 26px;max-height:92vh;overflow-y:auto">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px">
+            <div style="font-weight:800;font-size:clamp(21px, 5.4vw, 26px);line-height:1.2;letter-spacing:-0.015em;color:#F3F6F1;text-wrap:pretty">Enter Your Info To Watch The Training</div>
+            <button type="button" onClick="{{ closeModal }}" style="flex:none;width:44px;height:44px;border-radius:12px;border:1px solid #2B322D;background:#171C19;color:#B2BBB3;font-size:17px;cursor:pointer" style-hover="background:#1F2521">✕</button>
+          </div>
+
+          <!--
+            HubSpot form (portalId 43573758 / formId 3bd92e18-1b6f-4522-a7f3-83cfba8e4d1b)
+            is injected into this div by the openModal()/_mountHubspotForm()
+            logic below — see the <script> at the bottom of this file.
+            (Raw <script> tags dropped directly into this template don't
+            reliably execute since this page renders through React, so the
+            embed is loaded imperatively instead of pasted in as markup.)
+
+            On successful submission there's no "You're in" step anymore —
+            _redirectAfterSubmit() (below) navigates straight to the Watch
+            page after a short delay, so no click is required.
+          -->
+          <div id="hubspot-form-target"></div>
+
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:480,&quot;height&quot;:1100},&quot;logoUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Logo&quot;},&quot;logoHeight&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:26,&quot;min&quot;:16,&quot;max&quot;:56,&quot;step&quot;:1,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Logo&quot;},&quot;footerLogoHeight&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:26,&quot;min&quot;:16,&quot;max&quot;:64,&quot;step&quot;:1,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Logo&quot;}}">
+const HUBSPOT_FORM = {
+  portalId: '43573758',
+  formId: '3bd92e18-1b6f-4522-a7f3-83cfba8e4d1b',
+  region: 'na1'
+};
+
+// Where the visitor lands automatically after a successful submission —
+// same relative target the old "Watch The Training" button used to link to.
+const WATCH_PAGE_URL = 'Split The Farm Watch.dc.html';
+
+// A hard navigation immediately on submit can abort any tracking requests
+// that are still in flight in response to the submission (Meta Pixel,
+// Cometly, HubSpot's own) — browsers cancel pending requests on navigate.
+// There's no single endpoint/payload to hand to navigator.sendBeacon for
+// any of these (they're opaque third-party scripts, not calls we make
+// ourselves), so instead we just give everything a brief window to land
+// before leaving the page.
+const REDIRECT_DELAY_MS = 1500; // was 400 — give Cometly/Meta/HubSpot time to finish before leaving
+
+// ---- Cometly attribution fix ----
+// The HubSpot form renders inside an iframe, so the Cometly pixel on this page
+// can't read the email field. Instead we write the visitor's Cometly session
+// token into a hidden HubSpot field named "comet_token". Zapier then passes it
+// to Cometly with the Lead event so it links to this browser's ad click/visits.
+// Cometly's "Convert HubSpot Forms" fix: load the Cometly pixel *inside* the
+// HubSpot form (which renders in an iframe) so it can capture email / name /
+// phone directly. Adapted from the code Cometly's converter generates.
+function injectCometlyIntoForm($form) {
+  setTimeout(() => {
+    try {
+      var form = ($form && $form.jquery) ? $form[0] : $form;
+      if (!form || !form.appendChild) return;
+      var cometlyScript = document.createElement("script");
+      cometlyScript.type = "text/javascript";
+      cometlyScript.src = "https://js.comet-serve.com/script.js?uid=cbd4d9-4503599666000007-d021d6-s&domains=start.legacyfarmer.com,app.farmermetrics.com,succession.legacyfarmer.com,www.farmermetrics.com,www.legacyfarmer.com&cometlyref=hubspotmarketingform";
+      form.appendChild(cometlyScript);
+    } catch (e) {
+      console.warn('[cometly] could not inject pixel into form', e);
+    }
+  }, 300);
+}
+
+function setCometToken($form) {
+  try {
+    var form = ($form && $form.jquery) ? $form[0] : $form;
+    if (!form || !form.querySelector) return;
+    var input = form.querySelector('input[name="comet_token"]');
+    if (!input) { console.warn('[cometly] comet_token hidden field not found on form'); return; }
+    if (typeof window.cometToken !== 'function') { console.warn('[cometly] cometToken() not available yet'); return; }
+    var token = window.cometToken();
+    if (!token) return;
+    input.value = token;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  } catch (e) {
+    console.warn('[cometly] could not set comet_token', e);
+  }
+}
+
+class Component extends DCLogic {
+  state = { modalOpen: false };
+
+  // Loads HubSpot's forms loader script once (cached on window so a
+  // reopened modal, or a hot-swapped logic instance, doesn't add it twice).
+  _ensureHubspotScript() {
+    if (window.hbspt && window.hbspt.forms) return Promise.resolve();
+    if (window.__hsFormsLoading) return window.__hsFormsLoading;
+    window.__hsFormsLoading = new Promise((resolve, reject) => {
+      const existing = document.querySelector('script[src*="js.hsforms.net/forms/embed/v2.js"]');
+      if (existing) {
+        existing.addEventListener('load', resolve);
+        existing.addEventListener('error', () => reject(new Error('HubSpot forms script failed to load')));
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = '//js.hsforms.net/forms/embed/v2.js';
+      s.charset = 'utf-8';
+      s.onload = resolve;
+      s.onerror = () => reject(new Error('HubSpot forms script failed to load'));
+      document.body.appendChild(s);
+    });
+    return window.__hsFormsLoading;
+  }
+
+  // Renders the real HubSpot form into #hubspot-form-target. Called each
+  // time the modal opens, since that div is a fresh, empty node every time
+  // (the modal's contents unmount when closed).
+  _mountHubspotForm() {
+    const target = document.getElementById('hubspot-form-target');
+    if (!target) return;
+    this._ensureHubspotScript()
+      .then(() => {
+        if (!document.getElementById('hubspot-form-target')) return; // modal closed again before this resolved
+        window.hbspt.forms.create({
+          ...HUBSPOT_FORM,
+          target: '#hubspot-form-target',
+          onFormReady: ($form) => {
+            injectCometlyIntoForm($form);
+            setCometToken($form);
+            setTimeout(() => setCometToken($form), 1500); // retry in case the pixel loaded late
+          },
+          onBeforeFormSubmit: ($form) => setCometToken($form),
+          onFormSubmitted: () => this._redirectAfterSubmit()
+        });
+      })
+      .catch((e) => console.error('[hubspot]', e));
+  }
+
+  // Fires once, on whichever signal arrives first (onFormSubmitted above,
+  // or the postMessage fallback in componentDidMount below), and navigates
+  // to the Watch page after REDIRECT_DELAY_MS.
+  _redirectAfterSubmit() {
+    if (this._redirected) return;
+    this._redirected = true;
+    setTimeout(() => {
+      window.location.href = WATCH_PAGE_URL;
+    }, REDIRECT_DELAY_MS);
+  }
+
+  componentDidMount() {
+    // Belt-and-suspenders: some HubSpot embed configurations only signal
+    // submission via this postMessage event rather than onFormSubmitted
+    // above. Either path lands on the same redirect.
+    this._onHsMessage = (event) => {
+      if (event && event.data && event.data.type === 'hsFormCallback' && event.data.eventName === 'onFormSubmitted') {
+        this._redirectAfterSubmit();
+      }
+    };
+    window.addEventListener('message', this._onHsMessage);
+  }
+
+  componentWillUnmount() {
+    if (this._onHsMessage) window.removeEventListener('message', this._onHsMessage);
+  }
+
+  renderVals() {
+    const s = this.state;
+    const logoUrl = (this.props.logoUrl ?? '').trim();
+    return {
+      hasLogo: !!logoUrl,
+      noLogo: !logoUrl,
+      headerLogoImg: logoUrl ? React.createElement('img', { src: logoUrl, alt: 'Legacy Farmer', style: { height: (this.props.logoHeight ?? 26) + 'px', width: 'auto', display: 'block', objectFit: 'contain' } }) : null,
+      footerLogoImg: logoUrl ? React.createElement('img', { src: logoUrl, alt: 'Legacy Farmer', style: { height: (this.props.footerLogoHeight ?? 26) + 'px', width: 'auto', display: 'block', objectFit: 'contain' } }) : null,
+      modalOpen: s.modalOpen,
+      openModal: () => this.setState({ modalOpen: true }, () => this._mountHubspotForm()),
+      closeModal: () => this.setState({ modalOpen: false })
+    };
+  }
+}
+</script>
+</body>
+</html>
