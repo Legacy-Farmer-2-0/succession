@@ -36,6 +36,27 @@ fallback) and flips to the "You're in" success view only once the form actually 
 To swap in a different form, change the `HUBSPOT_FORM` constant (`portalId` / `formId` / `region`)
 near the top of that script block.
 
+## A/B test (running)
+
+Jazmine Lao's 50/50 test on the opt-in page, started December 2026, two weeks then review.
+
+- **A (control)** is `Split The Farm Optin.dc.html`, served at `/`.
+- **B** is `Split The Farm Optin B.dc.html`, served at `/b`. It is A plus a pulsing
+  "WATCH THE FREE TRAINING" button pinned to the bottom of the screen on phones
+  (`max-width: 767px`); it opens the same HubSpot modal. Desktop looks the same in both.
+- `middleware.js` (Vercel Routing Middleware, runs on `/` only) gives each new visitor A or B
+  and keeps it for 90 days in the `lf_succ_ab` cookie. B visitors get a 302 from `/` to `/b`
+  with every query parameter (UTMs, `fbclid`, `gclid`) kept.
+- QA override: `/?ab=a` forces A, `/?ab=b` forces B (and stores that in the cookie).
+- HubSpot and Cometly record the page URL, so B submissions show `/b` as the conversion page.
+  Compare Succession form submissions on `/` against `/b`.
+- Middleware and rewrites only run on Vercel. Locally, open each HTML file directly.
+
+**To end the test:** delete `middleware.js`, the `/b` rewrite in `vercel.json` and
+`Split The Farm Optin B.dc.html`, then redeploy. If B wins, first copy its three edits into
+`Split The Farm Optin.dc.html`: the `.lf-sticky-cta` CSS block, `class="lf-page"` on the outer
+wrapper, and the `<div class="lf-sticky-cta">` button after `</footer>`.
+
 ## Local preview
 
 Because the page fetches its own HTML at load (`fetch(location.href)`) to finish hydrating, open it
