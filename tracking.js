@@ -17,7 +17,7 @@ fbq('track', 'PageView');
 // ---- Cometly ----
 (function () {
   var s = document.createElement('script');
-  s.src = 'https://js.comet-serve.com/script.js?uid=cbd4d9-4503599666000007-d021d6-s&domains=start.legacyfarmer.com,app.farmermetrics.com,www.legacyfarmer.com,www.farmermetrics.com,succession.legacyfarmer.com';
+  s.src = 'https://js.comet-serve.com/script.js?uid=cbd4d9-4503599666000007-d021d6-s&domains=start.legacyfarmer.com,proven-system.legacyfarmer.com,succession.legacyfarmer.com,app.farmermetrics.com,www.farmermetrics.com,www.legacyfarmer.com,demo.legacyfarmer.com,quiz.legacyfarmer.com,webinar.legacyfarmer.com,story.legacyfarmer.com';
   document.head.appendChild(s);
 })();
 // ---- Google tag (gtag.js) -- container GT-M34VGDJG, linked destination AW-16735868721 ----
