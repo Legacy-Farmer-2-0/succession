@@ -197,7 +197,7 @@ function injectCometlyIntoForm($form) {
       if (!form || !form.appendChild) return;
       var cometlyScript = document.createElement("script");
       cometlyScript.type = "text/javascript";
-      cometlyScript.src = "https://js.comet-serve.com/script.js?uid=cbd4d9-4503599666000007-d021d6-s&domains=start.legacyfarmer.com,app.farmermetrics.com,succession.legacyfarmer.com,www.farmermetrics.com,www.legacyfarmer.com&cometlyref=hubspotmarketingform";
+      cometlyScript.src = "https://js.comet-serve.com/script.js?uid=cbd4d9-4503599666000007-d021d6-s&domains=start.legacyfarmer.com,proven-system.legacyfarmer.com,succession.legacyfarmer.com,app.farmermetrics.com,www.farmermetrics.com,www.legacyfarmer.com,demo.legacyfarmer.com,quiz.legacyfarmer.com,webinar.legacyfarmer.com,story.legacyfarmer.com&cometlyref=hubspotmarketingform";
       form.appendChild(cometlyScript);
     } catch (e) {
       console.warn('[cometly] could not inject pixel into form', e);
