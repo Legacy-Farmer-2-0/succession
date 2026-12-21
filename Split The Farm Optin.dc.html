@@ -40,10 +40,18 @@
   .hbspt-form .hs-richtext { font-size: 13px; line-height: 1.5; color: #6F786F; }
   .hbspt-form ::placeholder { color: #6F786F; }
   #hubspot-form-target .hs-form-frame { min-height: 320px; }
+  /* Sticky mobile CTA (won the Dec 2026 A/B test; main button is below the fold on phones) */
+  .lf-sticky-cta { display: none; }
+  @media (max-width: 767px) {
+    .lf-sticky-cta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 800; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(12,15,14,0.94); border-top: 1px solid #2B322D; backdrop-filter: blur(6px); }
+    .lf-sticky-cta button { animation: lfPulse 2.4s ease-in-out infinite; }
+    .lf-page { padding-bottom: 96px; }
+  }
+  @keyframes lfPulse { 0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(155,214,48,0.45); } 50% { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(155,214,48,0); } }
 </style>
 </helmet>
 
-<div style="min-height:100%;background:#0C0F0E;background-image:radial-gradient(60% 42% at 88% 2%, rgba(155,214,48,0.13), transparent 68%), radial-gradient(64% 44% at 6% 96%, rgba(155,214,48,0.10), transparent 70%);background-repeat:no-repeat;font-family:Inter, 'Helvetica Neue', Arial, sans-serif;color:#D0D7D1;font-feature-settings:'tnum'">
+<div class="lf-page" style="min-height:100%;background:#0C0F0E;background-image:radial-gradient(60% 42% at 88% 2%, rgba(155,214,48,0.13), transparent 68%), radial-gradient(64% 44% at 6% 96%, rgba(155,214,48,0.10), transparent 70%);background-repeat:no-repeat;font-family:Inter, 'Helvetica Neue', Arial, sans-serif;color:#D0D7D1;font-feature-settings:'tnum'">
 
   <div style="display:flex;justify-content:center;padding:16px 24px;border-bottom:1px solid #1F2521">
     <sc-if value="{{ hasLogo }}" hint-placeholder-val="{{ false }}">
@@ -73,8 +81,8 @@
 
       <div style="display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;margin-top:8px">
         <div style="flex:1 1 420px;min-width:300px;display:flex;flex-direction:column;gap:16px">
-          <div style="border:1px solid #2B322D;border-radius:14px;overflow:hidden;background:#131815;aspect-ratio:4 / 3;position:relative">
-            <img src="assets/optin-hero-photo.webp" alt="Two generations on the family farm at sunset" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%">
+          <div style="border:1px solid #2B322D;border-radius:14px;overflow:hidden;background:#131815;aspect-ratio:3 / 2;position:relative">
+            <img src="assets/optin-hero-arps.webp" alt="Three generations of the Arp family on their farm" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%">
           </div>
           <button type="button" onClick="{{ openModal }}" style="height:66px;border:none;border-radius:12px;background:#9BD630;color:#15300A;font-family:Inter, sans-serif;font-weight:800;font-size:clamp(16px, 4.2vw, 19px);letter-spacing:0.01em;text-transform:uppercase;cursor:pointer;width:100%" style-hover="background:#B5E85F" style-active="background:#86BF22">WATCH THE FREE TRAINING</button>
         </div>
@@ -118,6 +126,10 @@
       <div style="max-width:540px;font-size:13px;line-height:1.55;color:#6F786F;text-wrap:pretty">This site is not a part of the Facebook™ website or Facebook™ Inc. Additionally, this site is NOT endorsed by Facebook™ in any way. FACEBOOK™ is a trademark of FACEBOOK™, Inc. Educational content only. Not legal, tax, or financial advice.</div>
     </div>
   </footer>
+
+  <div class="lf-sticky-cta">
+    <button type="button" onClick="{{ openModal }}" style="height:58px;border:none;border-radius:12px;background:#9BD630;color:#15300A;font-family:Inter, sans-serif;font-weight:800;font-size:17px;letter-spacing:0.01em;text-transform:uppercase;cursor:pointer;width:100%" style-active="background:#86BF22">WATCH THE FREE TRAINING</button>
+  </div>
 
   <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
     <div style="position:fixed;inset:0;z-index:900;background:rgba(6,9,8,0.78);display:flex;align-items:center;justify-content:center;padding:16px">

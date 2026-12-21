@@ -36,26 +36,33 @@ fallback) and flips to the "You're in" success view only once the form actually 
 To swap in a different form, change the `HUBSPOT_FORM` constant (`portalId` / `formId` / `region`)
 near the top of that script block.
 
-## A/B test (running)
+## A/B test (running): headline
 
-Jazmine Lao's 50/50 test on the opt-in page, started December 2026, two weeks then review.
+Jazmine Lao's 50/50 headline test on the opt-in page, started December 2026, two weeks then review.
+It follows the Marketing L10 on Dec 14, where the team asked to test broader farm-transition
+messaging instead of "splitting the farm between your kids".
 
-- **A (control)** is `Split The Farm Optin.dc.html`, served at `/`.
-- **B** is `Split The Farm Optin B.dc.html`, served at `/b`. It is A plus a pulsing
-  "WATCH THE FREE TRAINING" button pinned to the bottom of the screen on phones
-  (`max-width: 767px`); it opens the same HubSpot modal. Desktop looks the same in both.
+- **A (control)** is `Split The Farm Optin.dc.html`, served at `/`. Headline: "The Right Way To
+  Split The Farm Between Your Kids / Without Losing The Family Or The Operation".
+- **B** is `Split The Farm Optin B.dc.html`, served at `/b`. Only the headline differs: "How To
+  Pass Down The Farm So It Survives The Transition / And Set The Next Generation Up To Succeed".
 - `middleware.js` (Vercel Routing Middleware, runs on `/` only) gives each new visitor A or B
-  and keeps it for 90 days in the `lf_succ_ab` cookie. B visitors get a 302 from `/` to `/b`
+  and keeps it for 90 days in the `lf_succ_hl` cookie. B visitors get a 302 from `/` to `/b`
   with every query parameter (UTMs, `fbclid`, `gclid`) kept.
 - QA override: `/?ab=a` forces A, `/?ab=b` forces B (and stores that in the cookie).
 - HubSpot and Cometly record the page URL, so B submissions show `/b` as the conversion page.
   Compare Succession form submissions on `/` against `/b`.
 - Middleware and rewrites only run on Vercel. Locally, open each HTML file directly.
 
-**To end the test:** delete `middleware.js`, the `/b` rewrite in `vercel.json` and
-`Split The Farm Optin B.dc.html`, then redeploy. If B wins, first copy its three edits into
-`Split The Farm Optin.dc.html`: the `.lf-sticky-cta` CSS block, `class="lf-page"` on the outer
-wrapper, and the `<div class="lf-sticky-cta">` button after `</footer>`.
+**To end the test:** if B wins, copy its headline into `Split The Farm Optin.dc.html`. Then delete
+`middleware.js`, the `/b` rewrite in `vercel.json` and `Split The Farm Optin B.dc.html`, and redeploy.
+
+### Past tests
+
+- **Sticky mobile CTA (Dec 4 to Dec 14, 2026): B won, now on the page for everyone.** A pulsing
+  "WATCH THE FREE TRAINING" button pinned to the bottom of the screen on phones (`.lf-sticky-cta`).
+  Called at the Dec 14 Marketing L10. The hero image was also swapped then, from the AI image to a
+  photo of three generations of the Arp family (`assets/optin-hero-arps.webp`, 3:2).
 
 ## Local preview
 
