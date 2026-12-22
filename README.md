@@ -36,26 +36,19 @@ fallback) and flips to the "You're in" success view only once the form actually 
 To swap in a different form, change the `HUBSPOT_FORM` constant (`portalId` / `formId` / `region`)
 near the top of that script block.
 
-## A/B test (running): headline
+## A/B test: none running (headline test paused Dec 22, 2026)
 
-Jazmine Lao's 50/50 headline test on the opt-in page, started December 2026, two weeks then review.
-It follows the Marketing L10 on Dec 14, where the team asked to test broader farm-transition
-messaging instead of "splitting the farm between your kids".
+Everyone sees `Split The Farm Optin.dc.html` at `/`: the Arps photo, the sticky mobile CTA and the
+original headline. `middleware.js` was removed, so there is no split.
 
-- **A (control)** is `Split The Farm Optin.dc.html`, served at `/`. Headline: "The Right Way To
-  Split The Farm Between Your Kids / Without Losing The Family Or The Operation".
-- **B** is `Split The Farm Optin B.dc.html`, served at `/b`. Only the headline differs: "How To
-  Pass Down The Farm So It Survives The Transition / And Set The Next Generation Up To Succeed".
-- `middleware.js` (Vercel Routing Middleware, runs on `/` only) gives each new visitor A or B
-  and keeps it for 90 days in the `lf_succ_hl` cookie. B visitors get a 302 from `/` to `/b`
-  with every query parameter (UTMs, `fbclid`, `gclid`) kept.
-- QA override: `/?ab=a` forces A, `/?ab=b` forces B (and stores that in the cookie).
-- HubSpot and Cometly record the page URL, so B submissions show `/b` as the conversion page.
-  Compare Succession form submissions on `/` against `/b`.
-- Middleware and rewrites only run on Vercel. Locally, open each HTML file directly.
+The headline test (Dec 21 to Dec 22) was stopped after one day with no result. Ads were paused for
+the holiday break, and at the Dec 21 Funnel Huddle Cassidy asked for a new B headline: prospects are
+still actively working and don't want to pass the farm down yet, but don't want to repeat what their
+parents did. The new B headline will come from Stephanie's top-performing ads and call transcripts,
+with a marketing team vote if needed, and the test restarts when ads come back on in January.
 
-**To end the test:** if B wins, copy its headline into `Split The Farm Optin.dc.html`. Then delete
-`middleware.js`, the `/b` rewrite in `vercel.json` and `Split The Farm Optin B.dc.html`, and redeploy.
+`Split The Farm Optin B.dc.html` (served at `/b`) is kept with the old B headline so the next test
+only needs its headline changed and `middleware.js` restored from git history (cookie `lf_succ_hl`).
 
 ### Past tests
 
